@@ -2,7 +2,7 @@
 
 Domain: Blockchain and smart contracts (default layer: `workspace`).
 
-Total skills: **1** (licence-cleared only; zero `blocked` or `needs-review` skills).
+Total skills: **1** (open-licensed).
 
 | Skill | Licence | Attribution |
 | :--- | :--- | :--- |
