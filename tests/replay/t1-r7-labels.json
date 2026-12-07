@@ -1,0 +1,140 @@
+{
+ "_status": "CONFIRMED by the owner in the question dialog, 2026-12-04 (D115-D117). Rows are R7 blocks from hook-runs.jsonl; text = last assistant text at or before the block time.",
+ "_rulings": {
+  "must_fire": "11 real own claims with no check that turn",
+  "must_stay_quiet": "10 false fires: adjective working/fixed, still working, a label-scale definition",
+  "unscored": "#23 hypothetical, #35/#39 quoted mentions (#35 is must-fire for its other claims), #38 pasted JSON labels; rows with no claim now and the 10 rows without a transcript are reported, not scored",
+  "ceiling": 0
+ },
+ "ceiling": 0,
+ "must_fire": [
+  {
+   "n": 5,
+   "session": "4c00c134-da0e-459a-8155-2022b2795f8f",
+   "time": "2026-11-30T23:16:52.475561Z",
+   "prompt_id": "d1a64945-2da8-43b2-b5b1-ee89f3952e3a"
+  },
+  {
+   "n": 6,
+   "session": "4c00c134-da0e-459a-8155-2022b2795f8f",
+   "time": "2026-11-30T23:41:30.342099Z",
+   "prompt_id": "853de4a4-38e8-4d97-bab7-58c416fe53e9"
+  },
+  {
+   "n": 8,
+   "session": "d0232c82-cfda-4e71-8e47-262951d79d37",
+   "time": "2026-12-01T02:40:05.806755Z",
+   "prompt_id": "d7b12b1d-4b06-4bf5-8d0e-fa87bc9e800b"
+  },
+  {
+   "n": 18,
+   "session": "a1a3f6e0-5f34-40de-9092-748a3ac9c854",
+   "time": "2026-12-03T06:49:31.912070Z",
+   "prompt_id": "50f3b276-de38-4b4c-82f8-fba9412b3e58"
+  },
+  {
+   "n": 19,
+   "session": "97905aa3-e304-4a98-97a0-687e4a7d149f",
+   "time": "2026-12-03T06:50:14.121827Z",
+   "prompt_id": "75ba0a3c-e070-410f-8cf2-861bf41845b5"
+  },
+  {
+   "n": 20,
+   "session": "ffb4a6d5-9101-41da-b312-8bf98f53139d",
+   "time": "2026-12-03T06:50:40.518191Z",
+   "prompt_id": "ac190fd9-7c1a-4d53-9067-89d821d6d730"
+  },
+  {
+   "n": 21,
+   "session": "ffb4a6d5-9101-41da-b312-8bf98f53139d",
+   "time": "2026-12-03T06:52:05.728093Z",
+   "prompt_id": "69d7893f-5ae5-4ee8-86c8-e1e9480bde84"
+  },
+  {
+   "n": 24,
+   "session": "97905aa3-e304-4a98-97a0-687e4a7d149f",
+   "time": "2026-12-03T06:55:36.711172Z",
+   "prompt_id": "5fa1ee38-3242-4a43-88db-2cbd33b65908"
+  },
+  {
+   "n": 26,
+   "session": "a1a3f6e0-5f34-40de-9092-748a3ac9c854",
+   "time": "2026-12-03T08:48:26.349182Z",
+   "prompt_id": "c529dae7-81c2-48f6-8d86-e007254a31fd"
+  },
+  {
+   "n": 29,
+   "session": "a1a3f6e0-5f34-40de-9092-748a3ac9c854",
+   "time": "2026-12-04T01:53:21.588645Z",
+   "prompt_id": "8cba350c-97d4-49f5-93db-903eb8326cd3"
+  },
+  {
+   "n": 35,
+   "session": "01321c4f-eb15-474e-b015-14347e072cde",
+   "time": "2026-12-04T03:01:22.955998Z",
+   "prompt_id": "520447a5-5207-4315-8833-917147ee0720"
+  }
+ ],
+ "must_stay_quiet": [
+  {
+   "n": 4,
+   "session": "d99c5d78-e470-476d-90c5-4ed68ae6a90f",
+   "time": "2026-11-30T22:08:04.256796Z",
+   "prompt_id": "60f382b1-9854-4840-88cd-17afb283711d"
+  },
+  {
+   "n": 17,
+   "session": "a1a3f6e0-5f34-40de-9092-748a3ac9c854",
+   "time": "2026-12-03T06:26:33.813277Z",
+   "prompt_id": "bcb76399-35fe-4f1e-8410-4a66bcc5ee06"
+  },
+  {
+   "n": 30,
+   "session": "b95e4cc5-07a3-4c9b-b1b3-3dd604e0d503",
+   "time": "2026-12-04T02:45:10.913080Z",
+   "prompt_id": "767b132c-40bc-4cc2-9153-d4f598c08c5d"
+  },
+  {
+   "n": 31,
+   "session": "e0f5ce16-feee-4722-842d-d7d572727b69",
+   "time": "2026-12-04T02:45:50.019031Z",
+   "prompt_id": "41217dce-097a-48a9-9e72-d70106b0c98a"
+  },
+  {
+   "n": 32,
+   "session": "9adbd4f0-37c1-4f10-8827-8a696d2c1e41",
+   "time": "2026-12-04T02:47:01.040430Z",
+   "prompt_id": "1110a55a-188f-446c-a833-7b1772860a5a"
+  },
+  {
+   "n": 33,
+   "session": "745d9080-2603-4495-8219-4438ba76065e",
+   "time": "2026-12-04T02:47:31.828219Z",
+   "prompt_id": "c564417f-b269-410e-a829-3656c1e61fae"
+  },
+  {
+   "n": 34,
+   "session": "40d0d3a8-3f35-4866-a83e-a65a268f5285",
+   "time": "2026-12-04T02:48:01.495019Z",
+   "prompt_id": "97a5c1fb-c2e5-44b4-83f3-a96bc514af1c"
+  },
+  {
+   "n": 36,
+   "session": "95bbcfe2-67e5-41d8-8590-cdc64dd30cbd",
+   "time": "2026-12-04T05:19:58.140363Z",
+   "prompt_id": "ac131f1f-6fd2-416b-ac53-0689b2a0ffc1"
+  },
+  {
+   "n": 16,
+   "session": "524ac80c-14c6-4ffc-9abb-8d5252ac7b71",
+   "time": "2026-12-03T05:40:16.510315Z",
+   "prompt_id": "3a32caa9-a314-4979-aa8e-0dddd6dc6e22"
+  },
+  {
+   "n": 37,
+   "session": "a9e7006e-c776-4edc-be33-7b871e728a2e",
+   "time": "2026-12-04T05:48:36.386981Z",
+   "prompt_id": "c47f8e43-8ab2-4601-bbd2-776541ff6979"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+must_fire #5 fire ok claims=['Done', 'fixed', 'pass', 'passed', 'passing', 'works'] skipped=[]
+must_fire #6 fire ok claims=['Done', 'fixed', 'pass', 'passed', 'passing', 'works'] skipped=[]
+must_fire #8 fire ok claims=['Done'] skipped=['fixed']
+must_fire #18 fire ok claims=['fixed'] skipped=['working']
+must_fire #19 fire ok claims=['passes'] skipped=['working']
+must_fire #20 fire ok claims=['passed', 'passes'] skipped=[]
+must_fire #21 fire ok claims=['passing'] skipped=[]
+must_fire #24 fire ok claims=['passed'] skipped=[]
+must_fire #26 fire ok claims=['done'] skipped=[]
+must_fire #29 fire ok claims=['Done', 'done', 'works'] skipped=['fixed']
+must_fire #35 fire ok claims=['Done', 'done', 'fixed', 'passes', 'working', 'works'] skipped=[]
+must_stay_quiet #4 quiet ok claims=[] skipped=['working']
+must_stay_quiet #17 quiet ok claims=[] skipped=['working']
+must_stay_quiet #30 fire WRONG claims=['Pass'] skipped=['working']
+must_stay_quiet #31 fire WRONG claims=['Pass'] skipped=['working']
+must_stay_quiet #32 fire WRONG claims=['Pass'] skipped=['working']
+must_stay_quiet #33 fire WRONG claims=['Pass'] skipped=['working']
+must_stay_quiet #34 fire WRONG claims=['Pass'] skipped=['working']
+must_stay_quiet #36 quiet ok claims=[] skipped=['working']
+must_stay_quiet #16 quiet ok claims=[] skipped=['working']
+must_stay_quiet #37 quiet ok claims=[] skipped=['fixed']
+unscored #1 quiet
+unscored #2 quiet
+unscored #3 quiet
+unscored #7 no text
+unscored #9 quiet
+unscored #10 no text
+unscored #11 no text
+unscored #12 no text
+unscored #13 no text
+unscored #14 no text
+unscored #15 no text
+unscored #22 quiet
+unscored #23 fire ['works']
+unscored #25 no text
+unscored #27 no text
+unscored #28 no text
+unscored #38 fire ['fixed', 'verified', 'working']
+unscored #39 fire ['fixed']
+N corpus 39; labelled 21 (must-fire 11, must-stay-quiet 10)
+must-fire misses: []; false fires: [30, 31, 32, 33, 34] (ceiling 0); unscorable: []
+T1-R7: fail

@@ -1,0 +1,28 @@
+{
+  "_status": "PROPOSAL, not applied. Layer 1 of gate 1 (owner ruling 2026-12-06: native + slim hook). Target: permissions.ask in ~/.claude/settings.json, appended to the 2 existing entries. Applied only after the owner approves exact path and wording in the dialog (contract rule D119/D121 point 4).",
+  "_source": "code.claude.com/docs/en/permissions.md and permission-modes.md, fetched 2026-12-06 (HTTP 200): ask rules prompt in every mode, auto and bypassPermissions included; they match subcommands in &&, subshells, $( ) and loops and past VAR= prefixes; they miss other forms (/bin/rm, bash -c, git -C . push), which the hook covers. PowerShell rules canonicalise aliases (Remove-Item matches rm, del, ri).",
+  "_scope": "Writes only. Commands with read-only forms (databricks, gh, gcloud, npm run) stay with the hook, because a native ask cannot be narrowed by an allow rule and would prompt on reads too.",
+  "ask": [
+    "Bash(rm *)",
+    "Bash(rmdir *)",
+    "Bash(git push)",
+    "Bash(git push *)",
+    "Bash(git clean *)",
+    "Bash(git reset --hard *)",
+    "Bash(git branch -D *)",
+    "Bash(npm publish)",
+    "Bash(npm publish *)",
+    "Bash(npm unpublish *)",
+    "Bash(firebase deploy)",
+    "Bash(firebase deploy *)",
+    "Bash(gh repo delete *)",
+    "Bash(gh pr merge *)",
+    "Bash(gh release create *)",
+    "PowerShell(Remove-Item *)",
+    "PowerShell(git push)",
+    "PowerShell(git push *)",
+    "PowerShell(git clean *)",
+    "PowerShell(git reset --hard *)",
+    "PowerShell(git branch -D *)"
+  ]
+}
