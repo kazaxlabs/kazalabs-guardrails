@@ -2,7 +2,7 @@
 
 Domain: Cloud, deployment and operations (default layer: `workspace`).
 
-Total skills: **5** (licence-cleared only; zero `blocked` or `needs-review` skills).
+Total skills: **5** (open-licensed).
 
 | Skill | Licence | Attribution |
 | :--- | :--- | :--- |
