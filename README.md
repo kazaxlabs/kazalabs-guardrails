@@ -76,6 +76,71 @@ python tests/mutate_plan_gate.py
 └── LICENSE                         # MIT License
 ```
 
+## Skill Library Branches (Licence-Cleared Only)
+
+`main` stays lean (the 4 guardrail gates + `onboard/` kit + `NOTICE.md` + `LICENSE-CONTENT`). The licence-cleared skill library is published on dedicated branches so you can pull only the domains you need or the entire cleared catalogue—**zero `blocked` or `needs-review` skills are included**.
+
+### 12 Consolidated Domain Branches (54 Cleared Skills)
+| Branch | Domain | Default Layer | Skills |
+| :--- | :--- | :---: | :--- |
+| `skills/essentials` | Essentials (plan, grill, handoff, writing, harness) | `global` | 8 |
+| `skills/business` | Business, marketing & sales | `global` | 8 |
+| `skills/web` | Websites & user interfaces | `workspace` | 8 |
+| `skills/software` | Software quality (debug, review, test, architecture) | `global` | 8 |
+| `skills/backend` | Servers, databases & payments | `workspace` | 6 |
+| `skills/data-ai` | Data engineering, ML & AI agents | `workspace` | 3 |
+| `skills/mobile` | Mobile apps (Apple & cross-platform) | `workspace` | 2 |
+| `skills/cloud-ops` | Cloud, CI/CD, observability & pre-deploy review | `workspace` | 5 |
+| `skills/security-legal` | Security & privacy drafts (not legal advice; excludes QC Law 25) | `global` | 2 |
+| `skills/platforms` | Business platforms & SaaS connectors | `workspace` | 2 |
+| `skills/web3` | Blockchain & smart contracts | `workspace` | 1 |
+| `skills/french` | Everyday Québec French (`fr-CA`, casual register) | `global` | 1 |
+
+### Full Cleared Catalogue Branch
+| Branch | Contents |
+| :--- | :--- |
+| `skills/full-cleared` | All **1,286** licence-cleared skills from the upstream ledger (`status: cleared`, mergeable open licences only). |
+
+```bash
+# Example: fetch one domain branch or the full cleared library
+git fetch origin skills/essentials
+git checkout origin/skills/essentials -- skills/
+```
+
+---
+
+## Upstream Providers & Attribution
+
+This repository redistributes and adapts open-licensed skills authored by upstream maintainers. Full per-skill notices live in [NOTICE.md](NOTICE.md) and [LICENSE-CONTENT](LICENSE-CONTENT). Every upstream provider below is cited with its repository and licence:
+
+| Upstream Provider / Repo | Licence | Role in This Library |
+| :--- | :--- | :--- |
+| [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | MIT (code) / CC BY 4.0 (content) | Primary community catalogue (1,036 cleared skills) |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | MIT | Planning, grilling, handoff, prototyping & interactive setup patterns (`grill-me`, `grill-with-docs`, `handoff`, `setup-matt-pocock-skills`, `prototype`, `improve-codebase-architecture`) |
+| [obra/superpowers](https://github.com/obra/superpowers) | MIT | Verification-before-completion, TDD, systematic debugging, and brainstorming workflows |
+| [anthropics/skills](https://github.com/anthropics/skills) | Apache-2.0 | Reference skills & plugin conventions |
+| [expo/skills](https://github.com/expo/skills) | MIT | Cross-platform React Native / Expo mobile skills |
+| [huggingface/skills](https://github.com/huggingface/skills/tree/main/skills/transformers-js) | Apache-2.0 | Transformers.js skill |
+| [antonbabenko/terraform-skill](https://github.com/antonbabenko/terraform-skill) | Apache-2.0 | Terraform infrastructure skill |
+| [olgasafonova/SkillCheck-Free](https://github.com/olgasafonova/SkillCheck-Free) | MIT | Skill auditing skill |
+| [astropy/astropy](https://github.com/astropy/astropy) & [networkx/networkx](https://github.com/networkx/networkx) | BSD-3-Clause | Scientific Python domain skills |
+
+---
+
+## Formal Upstream Contributions & Branch Requests
+
+Where KazaLabs adapted or extended upstream skills (such as Windows PowerShell compatibility, dual-ecosystem Claude Code + Antigravity parity, D119 HITL approval gates, or bilingual `fr-CA` support), we publish our edits cleanly on dedicated branches and welcome upstream review or pull requests:
+
+| Adapted Skill / Feature | KazaLabs Branch & Path | Upstream Repo & Path | Summary of KazaLabs Edits |
+| :--- | :--- | :--- | :--- |
+| **`harness-onboard`** (adapted from interactive onboarding & setup patterns) | `main` -> `onboard/SKILL.md` & `onboard/scripts/kazalabs-setup.mjs` | [mattpocock/skills](https://github.com/mattpocock/skills) (`skills/engineering/setup-matt-pocock-skills`) & [obra/superpowers](https://github.com/obra/superpowers) | Generalized from single-repo setup to global dual-ecosystem harness customization (read-only diagnostic, L0–L4 depth hierarchy with Playwright & NotebookLM, stack router, fillable Markdown form + Node 18+ interactive CLI). |
+| **Verification & Plan Gate Parity (`D119`)** | `main` -> `guardrails_lean/plan_gate.py`, `guardrails_lean/stop_hook.py` | [obra/superpowers](https://github.com/obra/superpowers) (`verification-before-completion`) | Added machine-enforced `ExitPlanMode` gate (blocks `[MISSING]`/`[OPEN]`, requires `## Owner decisions` and quoted `## Accepted risks`) plus mutation tests (`tests/mutate_plan_gate.py`) and Windows PowerShell tokenizer (`shellparse.py`). |
+| **Consolidated Domain Packs (54 skills)** | `skills/essentials` .. `skills/french` -> `skills/<name>/` | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | Deduplicated into 12 domain branches with verified `---` frontmatter, licence ledger filtering (`blocked`/`needs-review` excluded), and preserved upstream attribution in `NOTICE.md`. |
+
+**For upstream maintainers:** If you would like any of these adaptations opened as a formal PR against your repository (or want an attribution line adjusted or a skill removed), please open an issue on `kazaxlabs/kazalabs-guardrails` referencing the branch and skill path above.
+
+---
+
 ## Pre-Release Status & Roadmap (`v0.1.0-alpha`)
 
 This repository is currently in **pre-release (`v0.1.0-alpha`)**. All four guardrail gates and the global onboarding kit are tested and live; the **Request Miner** is intentionally held back for a future release:
