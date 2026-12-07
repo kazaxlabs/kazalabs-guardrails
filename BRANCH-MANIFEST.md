@@ -2,7 +2,7 @@
 
 Domain: Business platforms and app connectors (default layer: `workspace`).
 
-Total skills: **2** (licence-cleared only; zero `blocked` or `needs-review` skills).
+Total skills: **2** (open-licensed).
 
 | Skill | Licence | Attribution |
 | :--- | :--- | :--- |
