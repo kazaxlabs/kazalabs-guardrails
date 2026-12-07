@@ -12,6 +12,13 @@ Because **Kazalabs Guardrails** is a public, globally available repository, team
 
 ## AI Security & Threat Modeling
 - **OWASP Top 10 for LLM Applications (GenAI Security Project):** https://genai.owasp.org/llm-top-10/
+- **MITRE ATLAS (Adversarial Threat Landscape for AI Systems):** https://atlas.mitre.org/
+- **NIST Cybersecurity Framework (CSF 2.0):** https://www.nist.gov/cyberframework
+- **NIST SP 800-218 (Secure Software Development Framework — SSDF):** https://csrc.nist.gov/pubs/sp/800/218/final
+- **ISO/IEC 27001:2022 (Information Security Management Systems):** https://www.iso.org/standard/27001
+- **OWASP Application Security Verification Standard (ASVS):** https://asvs.owasp.org/
+- **SLSA (Supply-chain Levels for Software Artifacts):** https://slsa.dev/
+- **CIS Critical Security Controls:** https://www.cisecurity.org/controls
 
 ## Global Privacy & Data Protection
 - **EU General Data Protection Regulation (GDPR):** https://eur-lex.europa.eu/eli/reg/2016/679/oj
