@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kazalabs-guardrails"
+version = "0.2.0a0"
+description = "Lean AI agent guardrails, D119 HITL plan gate, global harness onboarding kit, and modular AI engineering stacks."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+authors = [{ name = "kazaxlabs" }]
+keywords = ["ai-agents", "guardrails", "claude-code", "antigravity", "evals", "keras", "rag", "mcp"]
+# Core hook gates stay 100% Python stdlib so PreToolUse/Stop hooks stay <100ms.
+dependencies = []
+
+[project.optional-dependencies]
+ml = [
+  "keras>=3.0",
+  "torch>=2.3",
+  "scikit-learn>=1.5",
+  "optuna>=4.0",
+  "cleanlab>=2.6",
+  "duckdb>=1.1",
+  "numpy>=1.26",
+  "scipy>=1.13",
+]
+rag = [
+  "fastembed>=0.4",
+  "faiss-cpu>=1.8",
+  "qdrant-client>=1.11",
+  "duckdb>=1.1",
+]
+evals = [
+  "inspect-ai>=0.3",
+  "pytest>=8.0",
+]
+security = [
+  "detect-secrets>=1.5",
+]
+all = [
+  "kazalabs-guardrails[ml,rag,evals,security]",
+]
+
+[project.scripts]
+kazalabs-ask-hook = "guardrails_lean.ask_hook:main"
+kazalabs-context-hook = "guardrails_lean.context_hook:main"
+kazalabs-plan-gate = "guardrails_lean.plan_gate:main"
+kazalabs-stop-hook = "guardrails_lean.stop_hook:main"
+
+[tool.setuptools.packages.find]
+include = ["guardrails_lean*"]

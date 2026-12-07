@@ -163,7 +163,7 @@ function diagnose(workspaceDir) {
     recommendedStack = 'Edge SSR Web App (Next.js / Cloudflare Workers)';
     recommendedGroups = ['essentials', 'software', 'web', 'cloud-ops'];
   } else if (signals.includes('pyproject.toml') || signals.includes('requirements.txt')) {
-    recommendedStack = 'Python Service / Automation / AI';
+    recommendedStack = 'Python / AI Engineering (stacks/ml-keras & stacks/rag-local)';
     recommendedGroups = ['essentials', 'software', 'backend', 'data-ai'];
   } else if (signals.includes('Cargo.toml')) {
     recommendedStack = 'Rust Systems / CLI';

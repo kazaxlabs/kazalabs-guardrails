@@ -23,8 +23,21 @@ jobs:
         with:
           python-version: ${{ matrix.python-version }}
 
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
       - name: Run unit test suite
         run: python -m unittest discover -s tests -v
 
       - name: Run plan_gate mutation check
         run: python tests/mutate_plan_gate.py
+
+      - name: Run deterministic golden evals
+        run: python evals/run_evals.py
+
+      - name: Syntax-check Node CLI tools
+        run: |
+          node --check onboard/scripts/kazalabs-setup.mjs
+          node --check security/gcp-secret-mcp-wrapper.mjs

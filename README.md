@@ -21,6 +21,22 @@ Adapted from interactive onboarding workflows for **global harness customization
 - **`onboard/reference/walkthrough-transcript.md`:** Pre-written back-and-forth Q&A walkthrough script.
 - **`onboard/reference/harness-intake-template.md`:** Fillable Markdown intake form for users who prefer editing Markdown over the terminal wizard.
 
+### 3. Modular AI Engineer Toolkit (`ADR-0002`)
+Core hooks stay 100% Python stdlib (`< 100 ms`). Install optional engineering stacks only when needed via [pyproject.toml](pyproject.toml):
+
+```bash
+pip install -e .              # Core 4 guardrail hooks only (zero third-party deps)
+pip install -e ".[ml]"        # Keras 3 (PyTorch/JAX/TF), torch, scikit-learn, optuna, cleanlab, duckdb
+pip install -e ".[rag]"       # FastEmbed, FAISS, Qdrant, DuckDB (local-first retrieval)
+pip install -e ".[evals]"     # Inspect AI, pytest (+ stdlib golden runner in evals/run_evals.py)
+pip install -e ".[security]"  # detect-secrets (+ zero-plaintext-token security/gcp-secret-mcp-wrapper.mjs)
+```
+
+- **[stacks/](stacks/README.md):** Curated blueprints for `ml-keras` (Keras 3 multi-backend + held-out accuracy gate `starter_gate.py`), `rag-local` (FastEmbed/FAISS/DuckDB), and `spec-driven` (Kiro-style `requirements.md` -> `design.md` -> `tracker.md`).
+- **[evals/](evals/README.md):** Deterministic golden-fixture eval runner (`python evals/run_evals.py`) wired into CI.
+- **[security/](security/README.md):** Zero-plaintext-token `gcp-secret-mcp-wrapper.mjs` for Google Cloud Secret Manager-backed MCP servers.
+- **[docs/adr/ADR-0002-ai-engineer-toolkit-architecture.md](docs/adr/ADR-0002-ai-engineer-toolkit-architecture.md):** Architecture Decision Record for the modular core + opt-in extras design.
+
 ---
 
 ## Quick Start
@@ -96,10 +112,11 @@ python tests/mutate_plan_gate.py
 | `skills/web3` | Blockchain & smart contracts | `workspace` | 1 |
 | `skills/french` | Everyday Québec French (`fr-CA`, casual register) | `global` | 1 |
 
-### Full Cleared Catalogue Branch
+### Full Cleared Catalogue & Governance Branches
 | Branch | Contents |
 | :--- | :--- |
 | `skills/full-cleared` | All **1,286** licence-cleared skills from the upstream ledger (`status: cleared`, mergeable open licences only). |
+| `governance/guides` | Engineering guides on **AI Governance**, **Security & Privacy Compliance** (NIST CSF 2.0, NIST SSDF, ISO/IEC 27001, MITRE ATLAS, OWASP LLM Top 10 & ASVS, SLSA, CIS Controls, GDPR, CCPA/CPRA, PIPEDA, Québec Law 25), **Ethics & Responsible AI** (NIST AI RMF, ISO/IEC 42001, EU AI Act, OECD, W3C WCAG 2.1), **Copyright & Open-Source Licensing** (SPDX, OSI, CC BY 4.0), and **AI Engineering Best Practices** (`docs/governance/`). |
 
 ```bash
 # Example: fetch one domain branch or the full cleared library
