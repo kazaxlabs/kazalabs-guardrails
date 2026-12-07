@@ -9,6 +9,7 @@
 
 import { execFileSync, spawn } from 'node:child_process';
 
+const IS_WIN = process.platform === 'win32';
 const args = process.argv.slice(2);
 if (args.includes('--help') || args.includes('-h') || !args.length) {
   console.log('Usage: node gcp-secret-mcp-wrapper.mjs --project <id> --secret <name> --env <VAR> [--prefix <str>] -- <cmd> [args...]');
@@ -38,12 +39,13 @@ if (!project || !secret || !envVar) {
   process.exit(2);
 }
 
+const gcloudBin = process.env.GCP_WRAPPER_GCLOUD_BIN || (IS_WIN ? 'gcloud.cmd' : 'gcloud');
 let value;
 try {
   value = execFileSync(
-    'gcloud',
+    gcloudBin,
     ['secrets', 'versions', 'access', 'latest', `--secret=${secret}`, `--project=${project}`, '--quiet'],
-    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 15000 }
+    { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 15000, shell: IS_WIN && gcloudBin.endsWith('.cmd') }
   ).trim();
 } catch (err) {
   console.error(`gcp-secret-mcp-wrapper: failed to fetch secret '${secret}' from project '${project}' (exit ${err.status ?? 1})`);
@@ -55,8 +57,15 @@ if (!value) {
   process.exit(1);
 }
 
+// On Windows, .cmd/.bat shims (such as npx) require shell: true or explicit .cmd resolution.
+const useShell = IS_WIN && !/\.(exe|com)$/i.test(childCmd) && !/[\\/]/.test(childCmd);
 const child = spawn(childCmd, childArgs, {
   stdio: 'inherit',
+  shell: useShell,
   env: { ...process.env, [envVar]: `${prefix}${value}` },
+});
+child.on('error', (err) => {
+  console.error(`gcp-secret-mcp-wrapper: failed to launch '${childCmd}': ${err.code || err.message}`);
+  process.exit(1);
 });
 child.on('exit', (code, signal) => process.exit(signal ? 1 : (code ?? 0)));

@@ -50,20 +50,59 @@ pip install -e ".[security]"  # detect-secrets (+ zero-plaintext-token security/
 # 1. Read-only environment diagnostic (runtimes, ecosystems, plugins, stack signals)
 node onboard/scripts/kazalabs-setup.mjs --diagnose --workspace /path/to/your/project
 
-# 2. Launch the interactive step-by-step terminal wizard
+# 2. Launch the interactive step-by-step terminal wizard (preview -> apply -> verify)
 node onboard/scripts/kazalabs-setup.mjs --interactive --workspace /path/to/your/project
 
-# 3. Or generate a fillable Markdown intake form instead
+# 3. Non-interactive preview -> apply -> check -> restore
+node onboard/scripts/kazalabs-setup.mjs --preview --lang en --depth L4 --workspace /path/to/your/project
+node onboard/scripts/kazalabs-setup.mjs --apply   --lang en --depth L4 --workspace /path/to/your/project
+node onboard/scripts/kazalabs-setup.mjs --check   --workspace /path/to/your/project
+
+# 4. Or generate a fillable Markdown intake form instead
 node onboard/scripts/kazalabs-setup.mjs --emit-form harness-intake.md --workspace /path/to/your/project
+```
+
+### Wire the 4 Hooks into Claude Code (`~/.claude/settings.json`)
+After cloning (or `pip install -e .`), merge the following into `~/.claude/settings.json` (back up `settings.json` first, and merge `proposals/native-ask-rules.json` into `permissions.ask`):
+
+```json
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [{ "type": "command", "command": "python -I \"/path/to/kazalabs-guardrails/guardrails_lean/ask_hook.py\"", "timeout": 10, "onFailure": "block" }]
+      },
+      {
+        "matcher": "ExitPlanMode",
+        "hooks": [{ "type": "command", "command": "python -I \"/path/to/kazalabs-guardrails/guardrails_lean/plan_gate.py\"", "timeout": 10 }]
+      }
+    ],
+    "SessionStart": [
+      { "hooks": [{ "type": "command", "command": "python -I \"/path/to/kazalabs-guardrails/guardrails_lean/context_hook.py\"", "timeout": 10 }] }
+    ],
+    "PreCompact": [
+      { "hooks": [{ "type": "command", "command": "python -I \"/path/to/kazalabs-guardrails/guardrails_lean/context_hook.py\"", "timeout": 10 }] }
+    ],
+    "PostCompact": [
+      { "hooks": [{ "type": "command", "command": "python -I \"/path/to/kazalabs-guardrails/guardrails_lean/context_hook.py\"", "timeout": 10 }] }
+    ],
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "python -I \"/path/to/kazalabs-guardrails/guardrails_lean/stop_hook.py\"", "timeout": 10 }] }
+    ]
+  }
+}
 ```
 
 ### Run Local Verification Gates
 ```bash
-# Unit test suite (52 tests)
+# Python unit tests (52 tests), plan_gate mutation tests, and deterministic golden evals
 python -m unittest discover -s tests -v
-
-# Plan gate mutation tests (verifies every check catches deliberate breaks)
 python tests/mutate_plan_gate.py
+python evals/run_evals.py
+
+# Node CLI & Secret Manager wrapper tests
+node --test tests/test_secret_wrapper.mjs tests/test_setup_cli.mjs
 ```
 
 ---
@@ -94,7 +133,7 @@ python tests/mutate_plan_gate.py
 
 ## Skill Library Branches (Licence-Cleared Only)
 
-`main` stays lean (the 4 guardrail gates + `onboard/` kit + `NOTICE.md` + `LICENSE-CONTENT`). The licence-cleared skill library is published on dedicated branches so you can pull only the domains you need or the entire cleared catalogue—**zero `blocked` or `needs-review` skills are included**.
+`main` stays lean (the 4 guardrail gates + `onboard/` kit + `NOTICE.md` + `LICENSE-CONTENT`). The open-licensed skill library is published on dedicated branches so you can pull only the domains you need or the full catalogue.
 
 ### 12 Consolidated Domain Branches (54 Cleared Skills)
 | Branch | Domain | Default Layer | Skills |
@@ -152,7 +191,7 @@ Where KazaLabs adapted or extended upstream skills (such as Windows PowerShell c
 | :--- | :--- | :--- | :--- |
 | **`harness-onboard`** (adapted from interactive onboarding & setup patterns) | `main` -> `onboard/SKILL.md` & `onboard/scripts/kazalabs-setup.mjs` | [mattpocock/skills](https://github.com/mattpocock/skills) (`skills/engineering/setup-matt-pocock-skills`) & [obra/superpowers](https://github.com/obra/superpowers) | Generalized from single-repo setup to global dual-ecosystem harness customization (read-only diagnostic, L0–L4 depth hierarchy with Playwright & NotebookLM, stack router, fillable Markdown form + Node 18+ interactive CLI). |
 | **Verification & Plan Gate Parity (`D119`)** | `main` -> `guardrails_lean/plan_gate.py`, `guardrails_lean/stop_hook.py` | [obra/superpowers](https://github.com/obra/superpowers) (`verification-before-completion`) | Added machine-enforced `ExitPlanMode` gate (blocks `[MISSING]`/`[OPEN]`, requires `## Owner decisions` and quoted `## Accepted risks`) plus mutation tests (`tests/mutate_plan_gate.py`) and Windows PowerShell tokenizer (`shellparse.py`). |
-| **Consolidated Domain Packs (54 skills)** | `skills/essentials` .. `skills/french` -> `skills/<name>/` | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | Deduplicated into 12 domain branches with verified `---` frontmatter, licence ledger filtering (`blocked`/`needs-review` excluded), and preserved upstream attribution in `NOTICE.md`. |
+| **Consolidated Domain Packs (54 skills)** | `skills/essentials` .. `skills/french` -> `skills/<name>/` | [sickn33/agentic-awesome-skills](https://github.com/sickn33/agentic-awesome-skills) | Deduplicated into 12 domain branches with verified `---` frontmatter and preserved upstream attribution in `NOTICE.md`. |
 
 **For upstream maintainers:** If you would like any of these adaptations opened as a formal PR against your repository (or want an attribution line adjusted or a skill removed), please open an issue on `kazaxlabs/kazalabs-guardrails` referencing the branch and skill path above.
 

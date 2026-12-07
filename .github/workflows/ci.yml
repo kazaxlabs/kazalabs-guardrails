@@ -28,6 +28,9 @@ jobs:
         with:
           node-version: "20"
 
+      - name: Install core package (editable, zero deps)
+        run: pip install --no-deps -e .
+
       - name: Run unit test suite
         run: python -m unittest discover -s tests -v
 
@@ -37,7 +40,5 @@ jobs:
       - name: Run deterministic golden evals
         run: python evals/run_evals.py
 
-      - name: Syntax-check Node CLI tools
-        run: |
-          node --check onboard/scripts/kazalabs-setup.mjs
-          node --check security/gcp-secret-mcp-wrapper.mjs
+      - name: Run Node CLI & Secret Manager wrapper tests
+        run: node --test tests/test_secret_wrapper.mjs tests/test_setup_cli.mjs
