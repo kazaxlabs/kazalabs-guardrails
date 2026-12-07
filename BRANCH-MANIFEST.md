@@ -2,7 +2,7 @@
 
 Domain: Websites and user interfaces (default layer: `workspace`).
 
-Total skills: **8** (licence-cleared only; zero `blocked` or `needs-review` skills).
+Total skills: **8** (open-licensed).
 
 | Skill | Licence | Attribution |
 | :--- | :--- | :--- |
