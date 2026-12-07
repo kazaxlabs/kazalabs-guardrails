@@ -2,7 +2,7 @@
 
 Domain: Business, marketing and sales (default layer: `global`).
 
-Total skills: **8** (licence-cleared only; zero `blocked` or `needs-review` skills).
+Total skills: **8** (open-licensed).
 
 | Skill | Licence | Attribution |
 | :--- | :--- | :--- |
