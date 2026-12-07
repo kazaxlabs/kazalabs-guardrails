@@ -2,7 +2,7 @@
 
 Full licence-cleared skill catalogue (`status: cleared` with mergeable open licences from `licences-ledger.json`).
 
-Total skills: **1286** (licence-cleared only; zero `blocked` or `needs-review` skills).
+Total skills: **1286** (open-licensed).
 
 | Skill | Licence | Attribution |
 | :--- | :--- | :--- |
