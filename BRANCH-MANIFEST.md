@@ -2,7 +2,7 @@
 
 Domain: Servers, databases and payments (default layer: `workspace`).
 
-Total skills: **6** (licence-cleared only; zero `blocked` or `needs-review` skills).
+Total skills: **6** (open-licensed).
 
 | Skill | Licence | Attribution |
 | :--- | :--- | :--- |
