@@ -2,7 +2,7 @@
 
 Domain: Data and AI (default layer: `workspace`).
 
-Total skills: **3** (licence-cleared only; zero `blocked` or `needs-review` skills).
+Total skills: **3** (open-licensed).
 
 | Skill | Licence | Attribution |
 | :--- | :--- | :--- |
