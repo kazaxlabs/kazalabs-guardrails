@@ -2,7 +2,7 @@
 
 Domain: Québec French writing (default layer: `global`).
 
-Total skills: **1** (licence-cleared only; zero `blocked` or `needs-review` skills).
+Total skills: **1** (open-licensed).
 
 | Skill | Licence | Attribution |
 | :--- | :--- | :--- |
